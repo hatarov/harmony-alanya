@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hatarov.github.io/harmony-alanya/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Harmony IV, Konaklı">
+<meta property="og:title" content="Маленькая мечта на Средиземном море">
+<meta property="og:description" content="Квартира 1+1 в Harmony IV, Конаклы (Аланья). 48 м², новая, с мебелью, 300 м до моря. 119 000 €.">
+<meta property="og:image" content="https://hatarov.github.io/harmony-alanya/foto/video-poster.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="788">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Маленькая мечта на Средиземном море</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: обложка-обещание, затем день по часам (фото слева — текст справа), квартира, дом, море, факты, видео, контакт */
+:root{
+  --sea1:#06313e; --sea2:#0a5d6a; --sea3:#12a19a;
+  --seaA:rgba(150,245,235,.42); --seaB:rgba(8,80,115,.52);
+  --sheet:#eef2f1;
+  --bg:#e7ebea; --surface:#ffffff; --surface2:#f1f5f4;
+  --ink:#0a0f10; --mut:#44524f; --line:#c3cccb;
+  --acc:#046f6a; --acc-soft:#d5ecea;
+  --sun:#9a5f05; --sun-soft:#fae7c6;
+  --shadow:0 1px 2px rgba(10,20,22,.10),0 14px 36px rgba(10,20,22,.14);
+  --display:'Archivo','Segoe UI',system-ui,sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sea1:#083945; --sea2:#0b6472; --sea3:#13998f;
+    --seaA:rgba(130,235,225,.30); --seaB:rgba(5,45,70,.55);
+    --sheet:#0b1112;
+    --bg:#070b0c; --surface:#131a1b; --surface2:#1b2425;
+    --ink:#f3f7f6; --mut:#a5b4b2; --line:#2f3c3a;
+    --acc:#45dbd2; --acc-soft:#0b3a37;
+    --sun:#f0b85c; --sun-soft:#352813;
+    --shadow:0 1px 2px rgba(0,0,0,.6),0 16px 40px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sea1:#083945; --sea2:#0b6472; --sea3:#13998f;
+  --seaA:rgba(130,235,225,.30); --seaB:rgba(5,45,70,.55);
+  --sheet:#0b1112;
+  --bg:#070b0c; --surface:#131a1b; --surface2:#1b2425;
+  --ink:#f3f7f6; --mut:#a5b4b2; --line:#2f3c3a;
+  --acc:#45dbd2; --acc-soft:#0b3a37;
+  --sun:#f0b85c; --sun-soft:#352813;
+  --shadow:0 1px 2px rgba(0,0,0,.6),0 16px 40px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;margin:0;
+  background:#053140;
+}
+
+/* море вокруг страницы */
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(130% 90% at 16% -12%, rgba(26,150,160,.55) 0%, rgba(26,150,160,0) 62%),
+    linear-gradient(176deg,#0d6a7c 0%,#07485c 34%,#053140 58%,#03202c 80%,#021620 100%);}
+.sea svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sea .glow{position:absolute;inset:-25%;mix-blend-mode:screen;
+  background:radial-gradient(38% 30% at 24% 14%, rgba(150,255,243,.34) 0%, rgba(150,255,243,0) 70%);
+  animation:breathe 13s ease-in-out infinite alternate}
+.sea .caustic{position:absolute;inset:-30%;mix-blend-mode:screen;opacity:.5;
+  background:
+    radial-gradient(22% 14% at 30% 30%, rgba(170,255,246,.20), transparent 70%),
+    radial-gradient(26% 12% at 72% 52%, rgba(120,235,225,.16), transparent 70%),
+    radial-gradient(18% 16% at 48% 78%, rgba(90,210,215,.14), transparent 70%);
+  animation:caust 26s ease-in-out infinite alternate}
+.drift,.bob{will-change:transform}
+@keyframes driftL{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+@keyframes driftR{from{transform:translateX(-1440px)}to{transform:translateX(0)}}
+@keyframes bob{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@keyframes breathe{from{opacity:.40;transform:scale(1)}to{opacity:1;transform:scale(1.14) translate(2%,2%)}}
+@keyframes caust{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(4%,3%) scale(1.1)}}
+.b1{animation:bob 13s ease-in-out 0s infinite alternate}
+.b1d{animation:driftL 46s linear infinite}
+.b2{animation:bob 17s ease-in-out -3s infinite alternate}
+.b2d{animation:driftR 33s linear infinite}
+.b3{animation:bob 11s ease-in-out -6s infinite alternate}
+.b3d{animation:driftL 25s linear infinite}
+.b4{animation:bob 19s ease-in-out -9s infinite alternate}
+.b4d{animation:driftR 38s linear infinite}
+.b5{animation:bob 9s ease-in-out -12s infinite alternate}
+.b5d{animation:driftL 18s linear infinite}
+.b6{animation:bob 15s ease-in-out -15s infinite alternate}
+.b6d{animation:driftR 29s linear infinite}
+.s1d{animation:driftL 21s linear infinite}
+.s2d{animation:driftR 15s linear infinite}
+.s3d{animation:driftL 27s linear infinite}
+@media (prefers-reduced-motion: reduce){.sea *{animation:none!important}}
+.sheet{max-width:1040px;margin:12px auto 54px;background:var(--sheet);border-radius:26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.30),0 2px 0 rgba(255,255,255,.18) inset;overflow:hidden}
+@media (max-width:1090px){.sheet{margin-left:10px;margin-right:10px}}
+.hero-video{display:block;width:100%;aspect-ratio:16/9;background:#000;border:0}
+@media (max-width:640px){.hero-video{aspect-ratio:4/3;object-fit:cover}}
+img{display:block;max-width:100%}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:52px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6.6vw,60px);font-weight:700;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(23px,3.6vw,34px);font-weight:600;letter-spacing:-.022em;margin-bottom:8px}
+h3{font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.eyebrow{font-family:var(--display);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.17em;color:var(--acc)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.section-head{margin-bottom:26px}
+
+/* язык */
+.topbar{display:flex;justify-content:flex-end;gap:6px;padding-top:16px;max-width:1040px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lang{font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.06em;
+  border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;
+  border-radius:9px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+.lang[aria-pressed="true"]{background:#fff;border-color:#fff;color:#07564f}
+.lang:focus-visible,button:focus-visible,a:focus-visible,figure img:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* обложка */
+.cover-body{padding:28px 0 6px}
+.kicker{font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.cover .lead{margin-top:16px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.cta{display:inline-block;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.01em;
+  background:var(--acc);color:#fff;text-decoration:none;border-radius:11px;padding:14px 26px;
+  box-shadow:0 2px 6px rgba(4,111,106,.28),0 10px 24px rgba(4,111,106,.22);transition:transform .12s ease,box-shadow .12s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(4,111,106,.32),0 14px 30px rgba(4,111,106,.26)}
+.cta-note{color:var(--mut);font-size:14.5px}
+@media (max-width:560px){.cta{display:block;width:100%;text-align:center}.cta-row{gap:10px}}
+.chip{font-size:13.5px;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.chip.hot{background:var(--sun-soft);border-color:transparent;color:var(--sun)}
+
+/* день */
+.day{display:flex;flex-direction:column;gap:18px}
+.beat{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.beat:nth-child(even) .beat-img{order:2}
+.beat-img{width:100%;height:100%;min-height:340px;object-fit:cover;cursor:zoom-in}
+.beat-txt{padding:24px 26px;align-self:center}
+.hour{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--sun);margin-bottom:6px}
+.beat-txt p{margin:6px 0 0;color:var(--mut);font-size:16px}
+@media (max-width:720px){
+  .beat{grid-template-columns:1fr}
+  .beat:nth-child(even) .beat-img{order:0}
+  .beat-img{min-height:0;aspect-ratio:3/2}
+}
+
+/* галерея */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+figure{margin:0;border-radius:13px;overflow:hidden;background:var(--surface2);border:1px solid var(--line)}
+figure img{width:100%;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in;transition:transform .35s ease}
+figure:hover img{transform:scale(1.025)}
+figcaption{font-size:13px;color:var(--mut);padding:9px 12px 11px;line-height:1.45}
+.span2{grid-column:span 2}
+@media (max-width:520px){.span2{grid-column:span 1}}
+
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+@media (max-width:720px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:19px 21px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:19px}
+.card li{margin-bottom:5px}
+.card li::marker{color:var(--acc)}
+.note{font-size:13.5px;color:var(--mut);margin-top:18px;max-width:70ch}
+
+/* факты */
+.passport{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.prow{display:grid;grid-template-columns:230px 1fr;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow dt,.prow dd{margin:0;padding:13px 20px;min-width:0}
+.prow dt{font-size:13px;font-weight:600;color:var(--mut);background:var(--surface2)}
+.prow dd{font-weight:500;font-variant-numeric:tabular-nums}
+.prow dd small{display:block;font-weight:400;color:var(--mut);font-size:13px;line-height:1.5;margin-top:2px}
+@media (max-width:640px){
+  .prow{grid-template-columns:1fr}
+  .prow dt{padding-bottom:3px;background:transparent}
+  .prow dd{padding-top:0}
+}
+.price{font-family:var(--display);font-size:22px;font-weight:700;color:var(--acc);letter-spacing:.01em}
+.fill{display:inline-flex;align-items:center;gap:7px;background:var(--sun-soft);color:var(--sun);border-radius:7px;padding:3px 9px;font-size:13.5px;font-weight:600}
+.fill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+
+/* видео */
+.player{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid var(--line);box-shadow:var(--shadow)}
+section.tight{padding-block:18px 10px}
+/* карта */
+.mapwrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);overflow-x:auto}
+.mapwrap svg{display:block;width:100%;min-width:620px;height:auto}
+.dist{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media (max-width:720px){.dist{grid-template-columns:repeat(2,1fr)}}
+.dist div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dist b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dist span{font-size:13px;color:var(--mut)}
+/* кому подходит */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+@media (max-width:720px){.fit{grid-template-columns:1fr}}
+.fit .card.yes{border-color:var(--acc)}
+.fit .card.yes li::marker{color:var(--acc)}
+.fit .card.no li::marker{color:var(--sun)}
+.fit .card h3{margin-bottom:10px}
+
+/* финал */
+.final{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:var(--shadow)}
+.final h2{margin-bottom:10px}
+.contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.wa{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:15.5px;font-weight:600;
+  background:#1fa855;color:#fff;text-decoration:none;border-radius:10px;padding:12px 20px;
+  box-shadow:0 2px 6px rgba(20,120,60,.26),0 8px 20px rgba(20,120,60,.20)}
+.wa:hover{background:#199a4c}
+.copy{font-family:var(--body);font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:9px;padding:9px 15px;cursor:pointer}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+code.sel{font-family:var(--body);font-size:15px;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:8px 13px;user-select:all}
+a{color:var(--acc)}
+hr{border:0;border-top:1px solid var(--line)}
+footer{color:var(--mut);font-size:13px;padding-block:28px 48px;max-width:75ch}
+
+#lb{position:fixed;inset:0;background:rgba(8,13,14,.94);display:flex;align-items:center;justify-content:center;z-index:50;padding:max(16px,env(safe-area-inset-left,0px));padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+#lbClose{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;font-size:15px;font-weight:600;padding:8px 14px;cursor:pointer;font-family:var(--body)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="sea" aria-hidden="true"><div class="glow"></div><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gb1" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="940"><stop offset="0" stop-color="rgba(126,238,226,0.22)"/><stop offset="1" stop-color="rgba(126,238,226,0)"/></linearGradient><path id="pb1" d="M0,170 C240,140 480,200 720,170 C960,140 1200,200 1440,170 L1440,940 L0,940 Z"/><linearGradient id="gb2" gradientUnits="userSpaceOnUse" x1="0" y1="242" x2="0" y2="940"><stop offset="0" stop-color="rgba(93,214,210,0.20)"/><stop offset="1" stop-color="rgba(93,214,210,0)"/></linearGradient><path id="pb2" d="M0,280 C240,242 480,318 720,280 C960,242 1200,318 1440,280 L1440,940 L0,940 Z"/><linearGradient id="gb3" gradientUnits="userSpaceOnUse" x1="0" y1="370" x2="0" y2="940"><stop offset="0" stop-color="rgba(39,170,178,0.28)"/><stop offset="1" stop-color="rgba(39,170,178,0)"/></linearGradient><path id="pb3" d="M0,398 C240,370 480,426 720,398 C960,370 1200,426 1440,398 L1440,940 L0,940 Z"/><linearGradient id="gb4" gradientUnits="userSpaceOnUse" x1="0" y1="484" x2="0" y2="940"><stop offset="0" stop-color="rgba(10,112,134,0.44)"/><stop offset="1" stop-color="rgba(10,112,134,0)"/></linearGradient><path id="pb4" d="M0,528 C240,484 480,572 720,528 C960,484 1200,572 1440,528 L1440,940 L0,940 Z"/><linearGradient id="gb5" gradientUnits="userSpaceOnUse" x1="0" y1="636" x2="0" y2="940"><stop offset="0" stop-color="rgba(4,74,96,0.58)"/><stop offset="1" stop-color="rgba(4,74,96,0)"/></linearGradient><path id="pb5" d="M0,662 C240,636 480,688 720,662 C960,636 1200,688 1440,662 L1440,940 L0,940 Z"/><linearGradient id="gb6" gradientUnits="userSpaceOnUse" x1="0" y1="758" x2="0" y2="940"><stop offset="0" stop-color="rgba(2,42,58,0.74)"/><stop offset="1" stop-color="rgba(2,42,58,0)"/></linearGradient><path id="pb6" d="M0,792 C240,758 480,826 720,792 C960,758 1200,826 1440,792 L1440,940 L0,940 Z"/><path id="ps1" d="M0,228 C240,202 480,254 720,228 C960,202 1200,254 1440,228"/><path id="ps2" d="M0,466 C240,432 480,500 720,466 C960,432 1200,500 1440,466"/><path id="ps3" d="M0,620 C240,598 480,642 720,620 C960,598 1200,642 1440,620"/></defs><g class="bob b1"><g class="drift b1d"><use href="#pb1" fill="url(#gb1)"/><use href="#pb1" x="1440" fill="url(#gb1)"/></g></g><g class="bob b2"><g class="drift b2d"><use href="#pb2" fill="url(#gb2)"/><use href="#pb2" x="1440" fill="url(#gb2)"/></g></g><g class="bob b3"><g class="drift b3d"><use href="#pb3" fill="url(#gb3)"/><use href="#pb3" x="1440" fill="url(#gb3)"/></g></g><g class="bob b4"><g class="drift b4d"><use href="#pb4" fill="url(#gb4)"/><use href="#pb4" x="1440" fill="url(#gb4)"/></g></g><g class="bob b5"><g class="drift b5d"><use href="#pb5" fill="url(#gb5)"/><use href="#pb5" x="1440" fill="url(#gb5)"/></g></g><g class="bob b6"><g class="drift b6d"><use href="#pb6" fill="url(#gb6)"/><use href="#pb6" x="1440" fill="url(#gb6)"/></g></g><g class="drift s1d"><use href="#ps1" fill="none" stroke="rgba(190,255,248,0.34)" stroke-width="2.4"/><use href="#ps1" x="1440" fill="none" stroke="rgba(190,255,248,0.34)" stroke-width="2.4"/></g><g class="drift s2d"><use href="#ps2" fill="none" stroke="rgba(150,245,235,0.22)" stroke-width="2.0"/><use href="#ps2" x="1440" fill="none" stroke="rgba(150,245,235,0.22)" stroke-width="2.0"/></g><g class="drift s3d"><use href="#ps3" fill="none" stroke="rgba(120,230,225,0.16)" stroke-width="1.6"/><use href="#ps3" x="1440" fill="none" stroke="rgba(120,230,225,0.16)" stroke-width="1.6"/></g></svg><div class="caustic"></div></div>
+
+<div class="topbar">
+  <button class="lang" type="button" data-lang="ru" aria-pressed="true">RU</button>
+  <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
+  <button class="lang" type="button" data-lang="de" aria-pressed="false">DE</button>
+</div>
+
+<div class="sheet">
+<video class="hero-video" controls preload="metadata" playsinline poster="foto/video-poster.jpg" src="video-ru-720.mp4"></video>
+<div class="wrap">
+
+  <div class="cover-body">
+      <div class="kicker" data-k="kicker"></div>
+      <h1 data-k="h1"></h1>
+      <p class="lead" data-k="sub"></p>
+      <div class="chips">
+        <span class="chip hot" data-k="c1"></span>
+        <span class="chip" data-k="c2"></span>
+        <span class="chip" data-k="c3"></span>
+        <span class="chip" data-k="c4"></span>
+        <span class="chip" data-k="c5"></span>
+      </div>
+      <div class="cta-row"><a class="cta" href="#zapis" data-k="ctaTop"></a><span class="cta-note" data-k="ctaNote"></span></div>
+      <p class="note" data-k="vmeta"></p>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="dayEyebrow"></div>
+      <h2 data-k="dayH"></h2>
+      <p class="lead" data-k="dayLead"></p>
+    </div>
+    <div class="day">
+      <div class="beat">
+        <img class="beat-img" src="foto/bal-chair.jpg" alt="Кресла и столик на балконе, внизу бассейн">
+        <div class="beat-txt"><div class="hour" data-k="t1h"></div><h3 data-k="t1t"></h3><p data-k="t1p"></p></div>
+      </div>
+      <div class="beat">
+        <img class="beat-img" src="foto/beach1.jpg" alt="Галечный берег и прозрачная вода">
+        <div class="beat-txt"><div class="hour" data-k="t2h"></div><h3 data-k="t2t"></h3><p data-k="t2p"></p></div>
+      </div>
+      <div class="beat">
+        <img class="beat-img" src="foto/cx-loungers.jpg" alt="Шезлонги и перголы в саду комплекса">
+        <div class="beat-txt"><div class="hour" data-k="t3h"></div><h3 data-k="t3t"></h3><p data-k="t3p"></p></div>
+      </div>
+      <div class="beat">
+        <img class="beat-img" src="foto/cx-kids.jpg" alt="Игровая комната Kids Club в лобби комплекса">
+        <div class="beat-txt"><div class="hour" data-k="t4h"></div><h3 data-k="t4t"></h3><p data-k="t4p"></p></div>
+      </div>
+      <div class="beat">
+        <img class="beat-img" src="foto/cx-hamam-dome.jpg" alt="Мраморный зал хамама">
+        <div class="beat-txt"><div class="hour" data-k="t5h"></div><h3 data-k="t5t"></h3><p data-k="t5p"></p></div>
+      </div>
+      <div class="beat">
+        <img class="beat-img" src="foto/bedroom.jpg" alt="Спальня с окном в пол">
+        <div class="beat-txt"><div class="hour" data-k="t6h"></div><h3 data-k="t6t"></h3><p data-k="t6p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="whereEyebrow"></div>
+      <h2 data-k="whereH"></h2>
+      <p class="lead" data-k="whereLead"></p>
+    </div>
+    <div class="mapwrap">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="maptitle">
+        <title id="maptitle" data-k="mapAlt"></title>
+        <path d="M0,206 C160,190 320,202 520,196 C720,190 870,212 1000,200 L1000,300 L0,300 Z" style="fill:var(--acc-soft)"></path>
+        <path d="M0,206 C160,190 320,202 520,196 C720,190 870,212 1000,200" style="fill:none;stroke:var(--acc);stroke-width:2.5"></path>
+        <path d="M0,0 L1000,0 L1000,200 C870,212 720,190 520,196 C320,202 160,190 0,206 Z" style="fill:var(--surface2)"></path>
+        <path d="M80,150 L140,96 L200,150 Z M190,152 L250,104 L312,152 Z M600,150 L672,92 L744,150 Z M720,152 L786,108 L852,152 Z" style="fill:var(--line)"></path>
+        <path d="M0,176 C180,164 340,176 520,170 C700,164 860,184 1000,172" style="fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round"></path>
+        <circle cx="60" cy="178" r="6" style="fill:var(--mut)"></circle>
+        <text x="60" y="158" text-anchor="middle" data-k="m1" style="fill:var(--mut);font:600 16px var(--body)"></text>
+        <text x="60" y="233" text-anchor="middle" data-k="m1d" style="fill:var(--mut);font:600 15px var(--body)"></text>
+        <circle cx="520" cy="172" r="7" style="fill:var(--ink)"></circle>
+        <text x="520" y="152" text-anchor="middle" data-k="m3" style="fill:var(--ink);font:600 17px var(--body)"></text>
+        <circle cx="730" cy="167" r="6" style="fill:var(--mut)"></circle>
+        <text x="730" y="147" text-anchor="middle" data-k="m4" style="fill:var(--mut);font:600 16px var(--body)"></text>
+        <circle cx="940" cy="176" r="6" style="fill:var(--mut)"></circle>
+        <text x="940" y="156" text-anchor="middle" data-k="m5" style="fill:var(--mut);font:600 16px var(--body)"></text>
+        <text x="940" y="233" text-anchor="middle" data-k="m5d" style="fill:var(--mut);font:600 15px var(--body)"></text>
+        <path d="M268,172 L512,172" style="stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 5"></path>
+        <text x="392" y="196" text-anchor="middle" data-k="m3d" style="fill:var(--mut);font:600 15px var(--body)"></text>
+        <circle cx="260" cy="174" r="13" style="fill:var(--acc);opacity:.22"></circle>
+        <circle cx="260" cy="174" r="7.5" style="fill:var(--acc)"></circle>
+        <path d="M260,182 L260,206" style="stroke:var(--acc);stroke-width:2.5"></path>
+        <circle cx="260" cy="208" r="4" style="fill:var(--acc)"></circle>
+        <text x="260" y="126" text-anchor="middle" data-k="m2" style="fill:var(--acc);font:700 24px var(--display);letter-spacing:.02em"></text>
+        <text x="260" y="148" text-anchor="middle" data-k="m2s" style="fill:var(--ink);font:600 15px var(--body)"></text>
+        <text x="268" y="246" data-k="m2d" style="fill:var(--acc);font:700 16px var(--body)"></text>
+        <text x="880" y="285" text-anchor="end" data-k="mSea" style="fill:var(--acc);font:600 17px var(--body);letter-spacing:.14em;opacity:.75"></text>
+      </svg>
+    </div>
+    <div class="dist">
+      <div><b data-k="d1v"></b><span data-k="d1t"></span></div>
+      <div><b data-k="d2v"></b><span data-k="d2t"></span></div>
+      <div><b data-k="d3v"></b><span data-k="d3t"></span></div>
+      <div><b data-k="d4v"></b><span data-k="d4t"></span></div>
+    </div>
+    <p class="note"><span data-k="whereNote"></span> <a href="https://www.google.com/maps/search/?api=1&amp;query=36.57774,31.89406" target="_blank" rel="noopener" data-k="mapLink"></a></p>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="flatEyebrow"></div>
+      <h2 data-k="flatH"></h2>
+      <p class="lead" data-k="flatLead"></p>
+    </div>
+    <div class="grid">
+      <figure><img src="foto/living-marble.jpg" alt=""><figcaption data-k="g1"></figcaption></figure>
+      <figure><img src="foto/kitchen-dining.jpg" alt=""><figcaption data-k="g2"></figcaption></figure>
+      <figure><img src="foto/kitchen.jpg" alt=""><figcaption data-k="g3"></figcaption></figure>
+      <figure><img src="foto/bedroom.jpg" alt=""><figcaption data-k="g4"></figcaption></figure>
+      <figure><img src="foto/wardrobe.jpg" alt=""><figcaption data-k="g5"></figcaption></figure>
+      <figure><img src="foto/entrance.jpg" alt=""><figcaption data-k="g6"></figcaption></figure>
+      <figure><img src="foto/bath.jpg" alt=""><figcaption data-k="g7"></figcaption></figure>
+      <figure><img src="foto/bath-shower.jpg" alt=""><figcaption data-k="g8"></figcaption></figure>
+      <figure><img src="foto/bal-chair.jpg" alt=""><figcaption data-k="g9"></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="card"><h3 data-k="inc1H"></h3><ul data-list="inc1"></ul></div>
+      <div class="card"><h3 data-k="inc2H"></h3><ul data-list="inc2"></ul></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="cxEyebrow"></div>
+      <h2 data-k="cxH"></h2>
+      <p class="lead" data-k="cxLead"></p>
+    </div>
+    <div class="grid">
+      <figure class="span2"><img src="foto/cx-pool-wide.jpg" alt=""><figcaption data-k="x1"></figcaption></figure>
+      <figure><img src="foto/cx-indoor-pool.jpg" alt=""><figcaption data-k="x2"></figcaption></figure>
+      <figure><img src="foto/cx-gym.jpg" alt=""><figcaption data-k="x3"></figcaption></figure>
+      <figure><img src="foto/cx-sauna.jpg" alt=""><figcaption data-k="x4"></figcaption></figure>
+      <figure><img src="foto/cx-hamam.jpg" alt=""><figcaption data-k="x5"></figcaption></figure>
+      <figure><img src="foto/cx-garden.jpg" alt=""><figcaption data-k="x6"></figcaption></figure>
+      <figure><img src="foto/cx-lobby.jpg" alt=""><figcaption data-k="x7"></figcaption></figure>
+      <figure><img src="foto/cx-gate.jpg" alt=""><figcaption data-k="x8"></figcaption></figure>
+      <figure class="span2"><img src="foto/cx-facade.jpg" alt=""><figcaption data-k="x9"></figcaption></figure>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="seaEyebrow"></div>
+      <h2 data-k="seaH"></h2>
+      <p class="lead" data-k="seaLead"></p>
+    </div>
+    <div class="grid">
+      <figure><img src="foto/sea-road.jpg" alt=""><figcaption data-k="s1"></figcaption></figure>
+      <figure><img src="foto/beach4.jpg" alt=""><figcaption data-k="s2"></figcaption></figure>
+      <figure><img src="foto/beach2.jpg" alt=""><figcaption data-k="s3"></figcaption></figure>
+      <figure><img src="foto/beach-sand.jpg" alt=""><figcaption data-k="s4"></figcaption></figure>
+      <figure><img src="foto/sea-horizon.jpg" alt=""><figcaption data-k="s5"></figcaption></figure>
+      <figure><img src="foto/beach1.jpg" alt=""><figcaption data-k="s6"></figcaption></figure>
+    </div>
+    <p class="note" data-k="seaNote"></p>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="fitEyebrow"></div>
+      <h2 data-k="fitH"></h2>
+      <p class="lead" data-k="fitLead"></p>
+    </div>
+    <div class="fit">
+      <div class="card yes"><h3 data-k="fitYesH"></h3><ul data-list="fitYes"></ul></div>
+      <div class="card no"><h3 data-k="fitNoH"></h3><ul data-list="fitNo"></ul></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow" data-k="factEyebrow"></div>
+      <h2 data-k="factH"></h2>
+    </div>
+    <dl class="passport">
+      <div class="prow"><dt data-k="f1t"></dt><dd data-k="f1v"></dd></div>
+      <div class="prow"><dt data-k="f2t"></dt><dd data-k="f2v"></dd></div>
+      <div class="prow"><dt data-k="f3t"></dt><dd><span data-k="f3v"></span><small data-k="f3n"></small></dd></div>
+      <div class="prow"><dt data-k="f4t"></dt><dd><span class="price" data-k="f4v"></span><small data-k="f4n"></small></dd></div>
+      <div class="prow"><dt data-k="f5t"></dt><dd><span data-k="f5v"></span><small data-k="f5n"></small></dd></div>
+      <div class="prow"><dt data-k="f6t"></dt><dd data-k="f6v"></dd></div>
+      <div class="prow"><dt data-k="f7t"></dt><dd data-k="f7v"></dd></div>
+      <div class="prow"><dt data-k="f8t"></dt><dd><span data-k="f8v"></span><small data-k="f8n"></small></dd></div>
+      <div class="prow"><dt data-k="f9t"></dt><dd><span data-k="f9v"></span><small data-k="f9n"></small></dd></div>
+      <div class="prow"><dt data-k="f10t"></dt><dd><span data-k="f10v"></span><small data-k="f10n"></small></dd></div>
+    </dl>
+  </section>
+
+  <section id="zapis">
+    <div class="final">
+      <div class="eyebrow" data-k="endEyebrow"></div>
+      <h2 data-k="endH"></h2>
+      <p class="lead" data-k="endLead"></p>
+      <div class="contact">
+        <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.18h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.25-8.24 8.25Zm4.52-6.17c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.65 4.2 3.72.59.25 1.04.4 1.4.52.59.18 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg><span data-k="waText"></span></a>
+        <code class="sel" id="mail" data-k="contact"></code>
+        <button class="copy" type="button" id="copyBtn" data-k="copy"></button>
+      </div>
+      <div class="contact"><code class="sel" id="ph" data-k="contact2"></code></div>
+    </div>
+  </section>
+
+  <footer data-k="foot"></footer>
+</div>
+</div>
+
+<div id="lb" hidden><img id="lbImg" src="" alt=""><button id="lbClose" type="button">×</button></div>
+
+<script>
+var WA=["380","677","629","093"].join("");   // WhatsApp Олега; когда появятся брокеры — подставить их номер
+var T={
+ru:{
+ title:"Маленькая мечта на Средиземном море",
+ kicker:"Конаклы · Аланья · закрытый комплекс Harmony IV",
+ h1:"Маленькая мечта<br>на Средиземном море",
+ sub:"Три минуты пешком вниз — и вы в море. А пока вниз не хочется, бассейн во дворе и шезлонг свободен. Новая квартира с отдельной спальней, в которой никто не жил: заезжать можно с одним чемоданом.",
+ c1:"119 000 € · 1+1 · 48 м²",
+ c2:"3 минуты пешком до моря",
+ c3:"Бассейн во дворе",
+ c4:"Новая — никто не жил",
+ c5:"Мебель и техника на месте",
+ dayEyebrow:"Как это выглядит",
+ dayH:"Один день здесь",
+ dayLead:"Не список характеристик, а то, ради чего такое покупают.",
+ t1h:"07:30", t1t:"Кофе на балконе", t1p:"Вы завариваете кофе на своей кухне и выходите с чашкой на балкон. Внизу ещё пустой бассейн и сад. В семь утра здесь слышно только птиц.",
+ t2h:"09:00", t2t:"Три минуты вниз — и вы в море", t2p:"От ворот дорога идёт под уклон прямо к берегу, три минуты шагом. Берег галечный, вода прозрачная до дна. В будний день июня здесь несколько человек на весь пляж.",
+ t3h:"13:00", t3t:"Днём — в тень и в бассейн", t3p:"Днём жарко, и вы возвращаетесь во двор. Большой бассейн, тень под перголой, шезлонг почти всегда свободен.",
+ t4h:"15:00", t4t:"Детям есть чем заняться", t4p:"В лобби игровая комната, бассейн в двух шагах, а по саду можно бегать — машин на территории нет. Убирают здесь каждый день.",
+ t5h:"18:00", t5t:"Хамам в своём доме", t5p:"Спортзал, финская сауна и хамам с расписным куполом — всё это в своём доме, выходить за ворота не надо. Зимой работает крытый бассейн с подогревом.",
+ t6h:"22:00", t6t:"Окно в пол и тишина", t6p:"В спальне окно во всю стену и свой кондиционер. Засыпаете в тишине, а утром всё начинается заново.",
+ flatEyebrow:"Квартира",
+ flatH:"Сюда заезжают с чемоданом",
+ flatLead:"Планировка 1+1: гостиная с кухней и отдельная спальня. Квартира новая, в ней никто не жил. Мебель, техника, шторы, посуда — всё уже стоит.",
+ g1:"Гостиная: акцентная стена, выход на балкон", g2:"Кухня и обеденная зона", g3:"Посудомойка, кофемашина, духовка",
+ g4:"Отдельная спальня", g5:"Шкаф-купе, кондиционер в комнате", g6:"Вид от входной двери",
+ g7:"Санузел: стиральная машина встроена", g8:"Душевая кабина с тропическим душем", g9:"Балкон: место для кресла и утреннего кофе",
+ inc1H:"Что уже стоит в квартире",
+ inc1:["Диван, обеденный стол со стульями, тумба под ТВ","Двуспальная кровать, тумбы, шкаф-купе с зеркалами","Холодильник, духовой шкаф, варочная панель, вытяжка","Посудомоечная и стиральная машины","Кофемашина, чайник, посуда","Шторы, светильники, робот-пылесос"],
+ inc2H:"Чтобы было тепло и прохладно",
+ inc2:["Кондиционер в каждой комнате","Проточный водонагреватель — горячая вода сразу","Стальная входная дверь, видеодомофон","Керамогранит под мрамор по всей квартире","Потолки с нишами и точечной подсветкой","Балкон с видом на бассейн и сад"],
+ cxEyebrow:"Дом",
+ cxH:"Весь курорт — за своим забором",
+ cxLead:"Harmony IV — малоэтажный закрытый комплекс: въезд со шлагбаумом и камерами, ландшафтный сад, лифт в подъезде, парковка на территории.",
+ x1:"Открытый бассейн и сад", x2:"Крытый бассейн с подогревом — для зимы", x3:"Спортзал",
+ x4:"Финская сауна", x5:"Хамам: мрамор, курна, расписной купол", x6:"Сад и перголы между корпусами",
+ x7:"Лобби и детская комната", x8:"Въезд на территорию", x9:"Корпуса комплекса",
+ seaEyebrow:"Море",
+ seaH:"Три минуты вниз",
+ seaLead:"От ворот к воде ведёт дорога под уклон — около трёхсот метров, три минуты шагом. Берег у комплекса: галька и скалы, вода прозрачная до дна. Песчаный участок есть рядом по берегу.",
+ s1:"Спуск к морю", s2:"Скалы у берега", s3:"Берег у комплекса",
+ s4:"Галька у самой воды", s5:"Волнорез вдоль линии", s6:"Берег и чистая вода",
+ seaNote:"Пляж на фотографиях снят в будний день июня. Мы специально не показываем песок там, где его нет: берег у комплекса галечный — зато вода прозрачная и людей мало.",
+ factEyebrow:"Коротко по делу",
+ factH:"Цифры и документы",
+ fill:"уточняется",
+ f1t:"Планировка", f1v:"1+1 — гостиная с кухней и отдельная спальня",
+ f2t:"Комплекс", f2v:"Harmony IV, Конаклы, Аланья",
+ f3t:"Адрес", f3v:"Махалле Телатие, местность Кулак · Конаклы, Аланья, Анталья", f3n:"Кадастр: ада 354, парсель 8, участок 3 706 м², паф. 027C18b3c. Координаты 36.57774, 31.89406. Улицы и номера дома в ТАПУ нет — участок определяется кадастром.",
+ f4t:"Цена", f4v:"119 000 €", f4n:"Мебель, техника и кондиционеры входят в цену. Торг в разумных пределах.",
+ f5t:"Площадь и этаж", f5v:"48 м² брутто · 40 м² нетто · блок A, квартира 6, этаж zemin", f5n:"Цифры по ТАПУ (brüt 48,00 / net 40,00 м²). В подъезде лифт.",
+ f6t:"Состояние", f6v:"Новая, никто не жил. Полная меблировка и техника",
+ f7t:"До моря", f7v:"≈300 метров под уклон, 3 минуты пешком",
+ f8t:"Документы", f8v:"ТАПУ на руках, один собственник, доля целиком (Tam)", f8n:"Выдан 07.11.2024, тип — kat irtifakı (право на долю в доме до оформления kat mülkiyeti). Покупка иностранцем оформлялась без ограничений.",
+ f9t:"Айдат", f9v:"65 $ в месяц", f9n:"Обслуживание комплекса: два бассейна, хамам, сауна, спортзал, уборка территории, охрана, генератор.",
+ f10t:"До центра и аэропортов", f10v:"12 км до центра Алании · 55 км до аэропорта Газипаша · 115 км до аэропорта Анталья", f10n:"По дорогам. Время в пути зависит от трафика.",
+ vmeta:"Минута с небольшим: квартира, комплекс и дорога к морю — обычный июньский день. Озвучка переключается вместе с языком страницы.",
+ whereEyebrow:"Где это",
+ whereH:"Конаклы — тихая часть Алании",
+ whereLead:"Комплекс стоит в Конаклы, на берегу в двенадцати километрах западнее центра Алании. Здесь нет набережной с барами и толпы: тихая улица, сады, по утрам слышно птиц. До воды — три минуты вниз пешком.",
+ mapAlt:"Схема побережья: Конаклы между Антальей и Аланией",
+ m1:"Анталья", m1d:"аэропорт, 115 км", m2:"КОНАКЛЫ", m2s:"Harmony IV", m2d:"3 минуты пешком до моря",
+ m3:"Алания, центр", m3d:"12 км", m4:"Махмутлар", m5:"Газипаша", m5d:"аэропорт, 55 км",
+ mSea:"СРЕДИЗЕМНОЕ МОРЕ",
+ d1v:"3 мин", d1t:"пешком до моря",
+ d2v:"12 км", d2t:"до центра Алании",
+ d3v:"55 км", d3t:"до аэропорта Газипаша",
+ d4v:"115 км", d4t:"до аэропорта Анталья",
+ whereNote:"Расстояния — по дорогам. Точка взята из турецкого кадастра по номеру участка в ТАПУ: 36.57774, 31.89406.",
+ mapLink:"Открыть на карте →",
+ fitEyebrow:"Честно",
+ fitH:"Кому здесь будет хорошо",
+ fitLead:"Это не центр города, и мы это не прячем. Конаклы — тихое место, и именно от этого зависит, ваше оно или нет.",
+ fitYesH:"Да, это про вас",
+ fitYes:["Вы цените тишину: утром слышно птиц, а не проспект","У вас есть машина — тогда Турция открывается целиком, а не одним пляжем","Нужен готовый дом: заехать с чемоданом и сразу жить","Важны чистота, охрана и закрытая территория","С вами дети: игровая, бассейн и сад без машин"],
+ fitNoH:"Нет, лучше поискать другое",
+ fitNo:["Хочется жить в гуще: бары, набережная, пляж Клеопатры под окном","Машины нет: общественный транспорт здесь ходит редко","Нужен большой выбор магазинов прямо у дома","Нравится, когда вокруг много людей и шумно"],
+ endEyebrow:"Дальше",
+ endH:"Приехать и посмотреть",
+ endLead:"Покажем квартиру лично или проведём видеопрогулку по звонку — как удобнее. Ответим на вопросы по документам и расходам на содержание.",
+ ctaTop:"Записаться на просмотр", ctaNote:"Лично в Аланье или по видеосвязи",
+ waText:"Написать в WhatsApp", waMsg:"Здравствуйте! Пишу по квартире 1+1 в Harmony IV, Конаклы. Хочу посмотреть.",
+ contact:"почта — уточняется", contact2:"телефон и WhatsApp — уточняется",
+ copy:"Скопировать",
+ foot:"Фотографии — кадры из видеосъёмки квартиры и комплекса от 5 июня 2025 года. Мебель, техника и состояние на дату показа подтверждаются при встрече."
+},
+en:{
+ title:"A small dream on the Mediterranean",
+ kicker:"Konaklı · Alanya · gated residence Harmony IV",
+ h1:"A small dream<br>on the Mediterranean",
+ sub:"Three minutes downhill on foot and you are in the sea. And while you don't feel like going down, the pool is in the courtyard and the lounger is free. A brand-new apartment with a separate bedroom, never lived in: you can move in with a single suitcase.",
+ c1:"€119,000 · 1+1 · 48 m²",
+ c2:"3 minutes' walk to the sea",
+ c3:"Pool in the courtyard",
+ c4:"Brand new — never lived in",
+ c5:"Furniture and appliances included",
+ dayEyebrow:"What it looks like",
+ dayH:"One day here",
+ dayLead:"Not a spec sheet — the reason people buy a place like this.",
+ t1h:"07:30", t1t:"Coffee on the balcony", t1p:"You make coffee in your own kitchen and carry the cup out to the balcony. The pool below is still empty, the garden still. At seven in the morning all you hear is birds.",
+ t2h:"09:00", t2t:"Three minutes down, and you are in the sea", t2p:"From the gate the road runs downhill straight to the shore, three minutes at walking pace. The beach is pebbles and the water is clear to the bottom. On a June weekday there are a handful of people on the whole beach.",
+ t3h:"13:00", t3t:"Midday — shade and the pool", t3p:"By midday it is hot, so you come back into the courtyard. The big pool, shade under the pergola, and a lounger almost always free.",
+ t4h:"15:00", t4t:"Plenty for the children", t4p:"There is a playroom off the lobby, the pool two steps away, and a garden they can run around in — no cars on the grounds. It is cleaned here every day.",
+ t5h:"18:00", t5t:"A hammam in your own building", t5p:"Gym, Finnish sauna and a hammam with a painted dome — all of it in your own building, so you never leave the gate. In winter the heated indoor pool is open.",
+ t6h:"22:00", t6t:"A wall of glass, and quiet", t6p:"The bedroom has a window the height of the wall and an air conditioner of its own. You fall asleep in the quiet, and in the morning it all starts again.",
+ flatEyebrow:"The apartment",
+ flatH:"Move in with a suitcase",
+ flatLead:"A 1+1 layout: living room with kitchen plus a separate bedroom. The apartment is new and has never been lived in. Furniture, appliances, curtains and kitchenware are already there.",
+ g1:"Living room: feature wall, balcony door", g2:"Kitchen and dining area", g3:"Dishwasher, coffee machine, oven",
+ g4:"Separate bedroom", g5:"Mirrored wardrobe, air conditioner", g6:"The view from the front door",
+ g7:"Bathroom: washing machine built in", g8:"Shower cabin with rain head", g9:"Balcony: room for a chair and morning coffee",
+ inc1H:"Already in the apartment",
+ inc1:["Sofa, dining table and chairs, TV unit","Double bed, bedside tables, mirrored wardrobe","Fridge, oven, hob, extractor hood","Dishwasher and washing machine","Coffee machine, kettle, kitchenware","Curtains, lamps, robot vacuum"],
+ inc2H:"Warm in winter, cool in summer",
+ inc2:["Air conditioner in every room","Instant water heater — hot water straight away","Steel entrance door, video intercom","Large-format marble-look porcelain throughout","Recessed ceilings with spot lighting","Balcony facing the pool and garden"],
+ cxEyebrow:"The residence",
+ cxH:"A whole resort behind your own gate",
+ cxLead:"Harmony IV is a low-rise gated complex: barrier and cameras at the entrance, landscaped garden, lift in the building, parking on site.",
+ x1:"Outdoor pool and garden", x2:"Heated indoor pool for winter", x3:"Gym",
+ x4:"Finnish sauna", x5:"Marble hammam", x6:"Garden and pergolas between the buildings",
+ x7:"Lobby and kids' room", x8:"Entrance to the grounds", x9:"The buildings",
+ seaEyebrow:"The sea",
+ seaH:"Three minutes downhill",
+ seaLead:"A road runs downhill from the gate to the water — about three hundred metres, three minutes at walking pace. The shore here is pebbles and rock, and the water is clear to the bottom. There is a sandy stretch a little further along.",
+ s1:"The way down to the sea", s2:"Rocks by the shore", s3:"The shore by the residence",
+ s4:"Pebbles at the waterline", s5:"Breakwater along the shore", s6:"Shore and clean water",
+ seaNote:"These beach photos were taken on a weekday in June. We deliberately don't show sand where there is none: the shore by the residence is pebble — in exchange the water is clear and the beach is empty.",
+ factEyebrow:"The facts",
+ factH:"Numbers and paperwork",
+ fill:"to be confirmed",
+ f1t:"Layout", f1v:"1+1 — living room with kitchen and a separate bedroom",
+ f2t:"Residence", f2v:"Harmony IV, Konaklı, Alanya",
+ f3t:"Address", f3v:"Telatiye mahalle, Kulak locality · Konaklı, Alanya, Antalya", f3n:"Cadastre: block 354, parcel 8, plot 3,706 m², sheet 027C18b3c. Coordinates 36.57774, 31.89406. The deed carries no street or house number — the plot is identified by its cadastral reference.",
+ f4t:"Price", f4v:"€119,000", f4n:"Furniture, appliances and air conditioning are included. Reasonable offers considered.",
+ f5t:"Size and floor", f5v:"48 m² gross · 40 m² net · block A, unit 6, ground (zemin) level", f5n:"Figures from the title deed (brüt 48.00 / net 40.00 m²). There is a lift in the entrance.",
+ f6t:"Condition", f6v:"New, never lived in. Fully furnished and equipped",
+ f7t:"To the sea", f7v:"≈300 m downhill, a 3-minute walk",
+ f8t:"Paperwork", f8v:"TAPU in hand, single owner, full share (Tam)", f8n:"Issued 07.11.2024, type — kat irtifakı (construction servitude, converts to kat mülkiyeti once the building permit of occupancy is issued). Bought by a foreign national without restrictions.",
+ f9t:"Aidat", f9v:"USD 65 per month", f9n:"Covers the residence: two pools, hammam, sauna, gym, grounds maintenance, security, back-up generator.",
+ f10t:"To the centre and airports", f10v:"12 km to central Alanya · 55 km to Gazipaşa airport · 115 km to Antalya airport", f10n:"By road. Journey time depends on traffic.",
+ vmeta:"Just over a minute: the apartment, the residence and the way down to the sea on an ordinary June day. The narration follows the language of the page.",
+ whereEyebrow:"Where it is",
+ whereH:"Konaklı — the quiet side of Alanya",
+ whereLead:"The residence stands in Konaklı, on the coast twelve kilometres west of central Alanya. No bar-lined promenade, no crowds: a quiet street, gardens, birds in the morning. Three minutes downhill to the water.",
+ mapAlt:"Coastline diagram: Konaklı between Antalya and Alanya",
+ m1:"Antalya", m1d:"airport, 115 km", m2:"KONAKLI", m2s:"Harmony IV", m2d:"3-minute walk to the sea",
+ m3:"Alanya centre", m3d:"12 km", m4:"Mahmutlar", m5:"Gazipaşa", m5d:"airport, 55 km",
+ mSea:"MEDITERRANEAN SEA",
+ d1v:"3 min", d1t:"walk to the sea",
+ d2v:"12 km", d2t:"to central Alanya",
+ d3v:"55 km", d3t:"to Gazipaşa airport",
+ d4v:"115 km", d4t:"to Antalya airport",
+ whereNote:"Distances by road. The pin comes from the Turkish land registry, by the parcel number on the title deed: 36.57774, 31.89406.",
+ mapLink:"Open on the map →",
+ fitEyebrow:"Straight talk",
+ fitH:"Who will be happy here",
+ fitLead:"This is not the city centre, and we are not hiding it. Konaklı is quiet, and that is exactly what decides whether it is for you.",
+ fitYesH:"Yes, that's you",
+ fitYes:["You value quiet: birds in the morning, not traffic","You have a car — then the whole of Turkey opens up, not just one beach","You want a finished home: arrive with a suitcase and start living","Cleanliness, security and a gated plot matter to you","You have children: playroom, pool and a garden with no cars"],
+ fitNoH:"No, keep looking",
+ fitNo:["You want to be in the thick of it: bars, promenade, Cleopatra beach outside the window","No car: public transport here is infrequent","You need a wide choice of shops right by the door","You like crowds and noise around you"],
+ endEyebrow:"Next",
+ endH:"Come and see it",
+ endLead:"We'll show you the apartment in person, or walk you through it on a video call — whichever suits. Happy to answer questions on the paperwork and running costs.",
+ ctaTop:"Book a viewing", ctaNote:"In person in Alanya or by video call",
+ waText:"Message on WhatsApp", waMsg:"Hello! I am writing about the 1+1 apartment in Harmony IV, Konaklı. I would like to see it.",
+ contact:"e-mail — to be added", contact2:"phone and WhatsApp — to be added",
+ copy:"Copy",
+ foot:"The photographs are frames from video of the apartment and the residence shot on 5 June 2025. Furniture, appliances and condition on the day of viewing are confirmed in person."
+},
+de:{
+ title:"Ein kleiner Traum am Mittelmeer",
+ kicker:"Konaklı · Alanya · geschlossene Wohnanlage Harmony IV",
+ h1:"Ein kleiner Traum<br>am Mittelmeer",
+ sub:"Drei Minuten zu Fuß bergab — und Sie sind im Meer. Und solange Sie nicht hinunter mögen: der Pool liegt im Innenhof und die Liege ist frei. Eine neue Wohnung mit separatem Schlafzimmer, nie bewohnt — einziehen können Sie mit einem Koffer.",
+ c1:"119.000 € · 1+1 · 48 m²",
+ c2:"3 Minuten zu Fuß zum Meer",
+ c3:"Pool im Innenhof",
+ c4:"Neu — noch nie bewohnt",
+ c5:"Möbel und Geräte inklusive",
+ dayEyebrow:"Wie es hier ist",
+ dayH:"Ein Tag hier",
+ dayLead:"Keine Datenliste, sondern der Grund, warum man so etwas kauft.",
+ t1h:"07:30", t1t:"Kaffee auf dem Balkon", t1p:"Sie kochen Kaffee in der eigenen Küche und tragen die Tasse auf den Balkon. Unten ist der Pool noch leer, der Garten still. Um sieben Uhr früh hört man nur Vögel.",
+ t2h:"09:00", t2t:"Drei Minuten bergab — und Sie sind im Meer", t2p:"Vom Tor führt die Straße bergab direkt zum Ufer, drei Minuten im Schritttempo. Das Ufer ist Kies, das Wasser klar bis auf den Grund. An einem Junitag unter der Woche sind hier ein paar Menschen am ganzen Strand.",
+ t3h:"13:00", t3t:"Mittags — in den Schatten und ins Wasser", t3p:"Mittags wird es heiß, und Sie kommen zurück in den Innenhof. Der große Pool, Schatten unter der Pergola, eine Liege ist fast immer frei.",
+ t4h:"15:00", t4t:"Für Kinder ist gesorgt", t4p:"An der Lobby gibt es ein Spielzimmer, der Pool ist zwei Schritte entfernt, und im Garten können die Kinder laufen — auf dem Gelände fahren keine Autos. Gereinigt wird hier täglich.",
+ t5h:"18:00", t5t:"Hamam im eigenen Haus", t5p:"Fitnessraum, finnische Sauna und ein Hamam mit bemalter Kuppel — alles im eigenen Haus, man muss nicht vor das Tor. Im Winter ist das beheizte Hallenbad geöffnet.",
+ t6h:"22:00", t6t:"Bodentiefes Fenster und Ruhe", t6p:"Im Schlafzimmer ein Fenster über die ganze Wand und eine eigene Klimaanlage. Sie schlafen in der Ruhe ein, und am Morgen beginnt alles von vorn.",
+ flatEyebrow:"Die Wohnung",
+ flatH:"Mit einem Koffer einziehen",
+ flatLead:"Grundriss 1+1: Wohnraum mit Küche und ein separates Schlafzimmer. Die Wohnung ist neu, hier hat noch niemand gewohnt. Möbel, Geräte, Vorhänge und Geschirr sind bereits da.",
+ g1:"Wohnraum: Akzentwand, Balkontür", g2:"Küche und Essbereich", g3:"Geschirrspüler, Kaffeemaschine, Backofen",
+ g4:"Separates Schlafzimmer", g5:"Spiegelschrank, Klimaanlage", g6:"Blick von der Wohnungstür",
+ g7:"Bad: Waschmaschine eingebaut", g8:"Dusche mit Regenbrause", g9:"Balkon: Platz für Sessel und Morgenkaffee",
+ inc1H:"Was schon da ist",
+ inc1:["Sofa, Esstisch mit Stühlen, TV-Board","Doppelbett, Nachttische, Spiegelschrank","Kühlschrank, Backofen, Kochfeld, Dunstabzug","Geschirrspüler und Waschmaschine","Kaffeemaschine, Wasserkocher, Geschirr","Vorhänge, Lampen, Saugroboter"],
+ inc2H:"Im Winter warm, im Sommer kühl",
+ inc2:["Klimaanlage in jedem Zimmer","Durchlauferhitzer — sofort warmes Wasser","Stahltür, Videogegensprechanlage","Großformatiges Feinsteinzeug in Marmoroptik","Abgehängte Decken mit Spots","Balkon mit Blick auf Pool und Garten"],
+ cxEyebrow:"Die Anlage",
+ cxH:"Der ganze Urlaubsort hinter dem eigenen Tor",
+ cxLead:"Harmony IV ist eine geschlossene Anlage in niedriger Bauweise: Schranke und Kameras an der Einfahrt, angelegter Garten, Aufzug im Haus, Parkplätze auf dem Gelände.",
+ x1:"Außenpool und Garten", x2:"Beheiztes Hallenbad für den Winter", x3:"Fitnessraum",
+ x4:"Finnische Sauna", x5:"Marmorsaal des Hamams", x6:"Garten und Pergolen zwischen den Häusern",
+ x7:"Lobby und Kinderzimmer", x8:"Einfahrt zum Gelände", x9:"Die Häuser der Anlage",
+ seaEyebrow:"Das Meer",
+ seaH:"Drei Minuten bergab",
+ seaLead:"Vom Tor führt eine Straße hinunter zum Wasser — etwa dreihundert Meter, drei Minuten im Schritttempo. Das Ufer hier ist Kies und Fels, das Wasser klar bis auf den Grund. Etwas weiter am Ufer gibt es einen Sandabschnitt.",
+ s1:"Der Weg zum Meer", s2:"Felsen am Ufer", s3:"Das Ufer an der Anlage",
+ s4:"Kies direkt am Wasser", s5:"Wellenbrecher entlang des Ufers", s6:"Ufer und klares Wasser",
+ seaNote:"Die Strandfotos entstanden an einem Junitag unter der Woche. Wir zeigen bewusst keinen Sand, wo keiner ist: das Ufer an der Anlage ist Kies — dafür ist das Wasser klar und der Strand leer.",
+ factEyebrow:"Kurz und sachlich",
+ factH:"Zahlen und Unterlagen",
+ fill:"wird ergänzt",
+ f1t:"Grundriss", f1v:"1+1 — Wohnraum mit Küche und separates Schlafzimmer",
+ f2t:"Anlage", f2v:"Harmony IV, Konaklı, Alanya",
+ f3t:"Adresse", f3v:"Mahalle Telatiye, Flur Kulak · Konaklı, Alanya, Antalya", f3n:"Kataster: Ada 354, Parzelle 8, Grundstück 3.706 m², Blatt 027C18b3c. Koordinaten 36.57774, 31.89406. Straße und Hausnummer stehen nicht im Grundbuch — das Grundstück ist über das Kataster bestimmt.",
+ f4t:"Preis", f4v:"119.000 €", f4n:"Möbel, Geräte und Klimaanlagen sind im Preis enthalten. Über den Preis lässt sich im Rahmen reden.",
+ f5t:"Fläche und Etage", f5v:"48 m² brutto · 40 m² netto · Block A, Wohnung 6, Erdgeschoss (zemin)", f5n:"Zahlen laut TAPU (brüt 48,00 / net 40,00 m²). Aufzug im Haus vorhanden.",
+ f6t:"Zustand", f6v:"Neu, nie bewohnt. Voll möbliert und ausgestattet",
+ f7t:"Bis zum Meer", f7v:"≈300 m bergab, 3 Minuten zu Fuß",
+ f8t:"Unterlagen", f8v:"TAPU liegt vor, ein Eigentümer, voller Anteil (Tam)", f8n:"Ausgestellt am 07.11.2024, Art — kat irtifakı (Stockwerkeigentumsanwartschaft; wird nach der Abnahme zu kat mülkiyeti). Kauf durch einen ausländischen Staatsbürger ohne Einschränkungen.",
+ f9t:"Aidat", f9v:"65 USD pro Monat", f9n:"Betrieb der Anlage: zwei Pools, Hamam, Sauna, Fitnessraum, Pflege des Geländes, Sicherheitsdienst, Notstromaggregat.",
+ f10t:"Bis Zentrum und Flughäfen", f10v:"12 km bis ins Zentrum von Alanya · 55 km bis zum Flughafen Gazipaşa · 115 km bis zum Flughafen Antalya", f10n:"Über die Straße. Fahrzeit je nach Verkehr.",
+ vmeta:"Gut eine Minute: die Wohnung, die Anlage und der Weg zum Meer an einem gewöhnlichen Junitag. Die Tonspur wechselt mit der Sprache der Seite.",
+ whereEyebrow:"Wo es liegt",
+ whereH:"Konaklı — die ruhige Seite von Alanya",
+ whereLead:"Die Anlage liegt in Konaklı, an der Küste zwölf Kilometer westlich des Zentrums von Alanya. Keine Bar-Promenade, keine Menschenmassen: eine ruhige Straße, Gärten, morgens Vogelgezwitscher. Drei Minuten bergab bis zum Wasser.",
+ mapAlt:"Küstenschema: Konaklı zwischen Antalya und Alanya",
+ m1:"Antalya", m1d:"Flughafen, 115 km", m2:"KONAKLI", m2s:"Harmony IV", m2d:"3 Minuten zu Fuß zum Meer",
+ m3:"Alanya Zentrum", m3d:"12 km", m4:"Mahmutlar", m5:"Gazipaşa", m5d:"Flughafen, 55 km",
+ mSea:"MITTELMEER",
+ d1v:"3 Min", d1t:"zu Fuß zum Meer",
+ d2v:"12 km", d2t:"bis Alanya Zentrum",
+ d3v:"55 km", d3t:"bis Flughafen Gazipaşa",
+ d4v:"115 km", d4t:"bis Flughafen Antalya",
+ whereNote:"Entfernungen über die Straße. Der Kartenpunkt stammt aus dem türkischen Kataster, über die Parzellennummer im Grundbuch: 36.57774, 31.89406.",
+ mapLink:"Auf der Karte öffnen →",
+ fitEyebrow:"Offen gesagt",
+ fitH:"Für wen das hier passt",
+ fitLead:"Das ist nicht das Stadtzentrum, und das verschweigen wir nicht. Konaklı ist ruhig — und genau daran entscheidet sich, ob es zu Ihnen passt.",
+ fitYesH:"Ja, das sind Sie",
+ fitYes:["Sie schätzen Ruhe: morgens hört man Vögel, keine Hauptstraße","Sie haben ein Auto — dann öffnet sich die ganze Türkei, nicht nur ein Strand","Sie wollen ein fertiges Zuhause: mit einem Koffer ankommen und leben","Sauberkeit, Sicherheit und ein geschlossenes Gelände sind Ihnen wichtig","Sie haben Kinder: Spielzimmer, Pool und ein Garten ohne Autos"],
+ fitNoH:"Nein, dann lieber weitersuchen",
+ fitNo:["Sie wollen mittendrin sein: Bars, Promenade, Kleopatra-Strand vor dem Fenster","Kein Auto: der öffentliche Nahverkehr fährt hier selten","Sie brauchen eine große Auswahl an Geschäften direkt vor der Tür","Sie mögen es, wenn viele Menschen und Trubel um Sie sind"],
+ endEyebrow:"Und dann",
+ endH:"Kommen und ansehen",
+ endLead:"Wir zeigen die Wohnung vor Ort oder führen Sie per Videoanruf durch — wie es Ihnen passt. Fragen zu Unterlagen und laufenden Kosten beantworten wir gern.",
+ ctaTop:"Besichtigung vereinbaren", ctaNote:"Vor Ort in Alanya oder per Videoanruf",
+ waText:"Auf WhatsApp schreiben", waMsg:"Guten Tag! Ich schreibe wegen der Wohnung 1+1 in Harmony IV, Konaklı. Ich würde sie gern besichtigen.",
+ contact:"E-Mail — wird ergänzt", contact2:"Telefon und WhatsApp — wird ergänzt",
+ copy:"Kopieren",
+ foot:"Die Fotos sind Standbilder aus Videoaufnahmen der Wohnung und der Anlage vom 5. Juni 2025. Möbel, Geräte und Zustand am Besichtigungstag werden vor Ort bestätigt."
+}
+};
+
+(function(){
+  var cur='ru';
+  function apply(l){
+    var d=T[l]||T.ru; cur=l;
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-k]').forEach(function(el){
+      var v=d[el.getAttribute('data-k')];
+      if(v==null) return;
+      if(/<br>/.test(v)) el.innerHTML=v; else el.textContent=v;
+    });
+    document.querySelectorAll('[data-list]').forEach(function(ul){
+      var arr=d[ul.getAttribute('data-list')]||[];
+      ul.innerHTML='';
+      arr.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    });
+    var t=document.querySelector('title'); if(t) t.textContent=d.title;
+    var v=document.querySelector('.hero-video');
+    if(v){
+      var want='video-'+l+'-720.mp4';
+      if(v.getAttribute('src')!==want){
+        var wasPlaying=!v.paused;
+        v.setAttribute('src',want); v.load();
+        if(wasPlaying){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      }
+    }
+    document.querySelectorAll('.lang').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang')===l ? 'true':'false');
+    });
+    var wa=document.getElementById('waBtn');
+    if(wa){
+      if(WA){
+        wa.hidden=false;
+        wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(d.waMsg);
+        var m=document.getElementById('mail'), cb=document.getElementById('copyBtn'), ph=document.getElementById('ph');
+        if(m) m.hidden=true; if(cb) cb.hidden=true; if(ph) ph.hidden=true;
+      } else { wa.hidden=true; }
+    }
+    try{localStorage.setItem('alanya-lang',l);}catch(e){}
+  }
+  document.querySelectorAll('.lang').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
+  });
+  var saved=null; try{saved=localStorage.getItem('alanya-lang');}catch(e){}
+  apply(saved && T[saved] ? saved : 'ru');
+
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbClose=document.getElementById('lbClose'),last=null;
+  document.querySelectorAll('figure img, .beat-img').forEach(function(img){
+    img.tabIndex=0;
+    function open(){last=img;lbImg.src=img.src;lbImg.alt=img.alt||'';lb.hidden=false;lbClose.focus();}
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  function close(){lb.hidden=true;lbImg.src='';if(last)last.focus();}
+  lbClose.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+
+  var btn=document.getElementById('copyBtn'),mail=document.getElementById('mail');
+  btn.addEventListener('click',function(){
+    var txt=mail.textContent.trim(), ok=T[cur].copy;
+    function select(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='✓';setTimeout(function(){btn.textContent=ok;},1800);}
+    try{ navigator.clipboard.writeText(txt).then(function(){btn.textContent='✓';setTimeout(function(){btn.textContent=ok;},1600);},select); }catch(e){ select(); }
+  });
+})();
+</script>
